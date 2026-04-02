@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAO Governance Hub | Live Proposal Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏛️</span>
+        <div>
+          <h1>DAO Governance Hub</h1>
+          <p class="tagline">Live proposals across the decentralized world</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill" id="stat-active">
+          <span class="dot green"></span>
+          <span id="active-count">—</span> Active
+        </div>
+        <div class="stat-pill" id="stat-daos">
+          <span id="dao-count">—</span> DAOs tracked
+        </div>
+        <div class="stat-pill">
+          <span id="total-votes">—</span> Votes cast
+        </div>
+        <div class="refresh-btn" id="refresh-btn" title="Refresh data">↻</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Controls -->
+    <section class="controls">
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search proposals or DAOs..." />
+        <span class="search-icon">🔍</span>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="active">Active</button>
+        <button class="tab" data-filter="closed">Recently Closed</button>
+        <button class="tab" data-filter="all">All</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sort-select">
+          <option value="created">Newest First</option>
+          <option value="end">Ending Soon</option>
+          <option value="votes">Most Votes</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Main proposals grid -->
+      <section class="proposals-section">
+        <div class="section-header">
+          <h2 id="proposals-title">Active Proposals</h2>
+          <span id="proposals-count" class="count-badge">—</span>
+        </div>
+        <div id="proposals-grid" class="proposals-grid">
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Fetching live governance data...</p>
+          </div>
+        </div>
+        <button id="load-more-btn" class="load-more" style="display:none">Load More Proposals</button>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Activity chart -->
+        <div class="card">
+          <h3>Voting Activity (7D)</h3>
+          <canvas id="activity-chart" height="160"></canvas>
+        </div>
+
+        <!-- Top DAOs -->
+        <div class="card">
+          <h3>Top DAOs by Activity</h3>
+          <div id="top-daos-list" class="top-daos-list">
+            <div class="loading-mini">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Outcome breakdown -->
+        <div class="card">
+          <h3>Recent Outcomes</h3>
+          <canvas id="outcome-chart" height="180"></canvas>
+          <div id="outcome-legend" class="outcome-legend"></div>
+        </div>
+
+        <!-- Ending soon -->
+        <div class="card urgent-card">
+          <h3>⏰ Ending Soon</h3>
+          <div id="ending-soon-list" class="ending-soon-list">
+            <div class="loading-mini">Loading...</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data via <a href="https://snapshot.org" target="_blank">Snapshot.org</a> GraphQL API · Updates every 90s · Built by Degens.World</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
